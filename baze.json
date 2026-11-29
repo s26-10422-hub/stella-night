@@ -1,0 +1,1 @@
+{ "data": { "tables": ["music_song", "music_milestone"] }, "secrets": ["YOUTUBE_API_KEY", "CHZZK_CLIENT_ID", "CHZZK_CLIENT_SECRET"] }
