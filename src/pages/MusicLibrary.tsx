@@ -75,6 +75,6 @@ export default function MusicLibrary({ onBack, onProfile }: { onBack: () => void
       <CollectionSongs collection={unit} onProfile={onProfile} playback={playback} onPlay={playRecommended} />
       <div className="music-member-songs">{visible.filter(c => c.memberId !== undefined && c.group === unit.group).map(c => <CollectionSongs key={c.id} collection={c} onProfile={onProfile} playback={playback} onPlay={playRecommended} />)}</div>
     </section>)}</div>}
-    <details className="music-source"><summary>음악 안내</summary><p><a href="https://stellive.me/music" target="_blank" rel="noopener noreferrer">공식 MUSIC 목록</a>과 공식·멤버 채널의 공개 음악 영상 모음 · 일부 누락 가능<br />추천곡은 팬 선곡이며 공식 대표곡·멤버 본인의 추천과 무관<br />최근 커버: 공개 후 7일 이내 · 돌파 소식: 확인 후 7일 미만의 최신 기록을 곡당 한 번씩 표시 · 최대 50곡<br />돌파 시각은 실제 통과 순간이 아닌 사이트 확인 시각 · 과거 기록 소급 없음<br />음악 정보: 화면 열람 중 1시간 간격 갱신<br />영상 선택 시 유튜브 연결 · 한 번에 한 곡 재생 · 권리자 설정에 따라 재생 제한 가능</p></details>
+    <details className="music-source"><summary>음악 안내</summary><p><a href="https://stellive.me/music" target="_blank" rel="noopener noreferrer">공식 MUSIC 목록</a>과 공식·멤버 채널의 공개 음악 영상 모음<br />외부 참여곡: 게임사·배급사 등 공식 영상에서 가창 참여가 확인된 곡 포함 · 신규 외부곡은 확인 후 추가 · 일부 누락 가능<br />추천곡은 팬 선곡이며 공식 대표곡·멤버 본인의 추천과 무관<br />최근 커버: 공개 후 7일 이내 · 돌파 소식: 확인 후 7일 미만의 최신 기록을 곡당 한 번씩 표시 · 최대 50곡<br />돌파 시각은 실제 통과 순간이 아닌 사이트 확인 시각 · 과거 기록 소급 없음<br />음악 정보: 화면 열람 중 1시간 간격 갱신<br />영상 선택 시 유튜브 연결 · 한 번에 한 곡 재생 · 권리자 설정에 따라 재생 제한 가능</p></details>
   </section>;
 }

@@ -1,5 +1,5 @@
 {
-  "checkedAt": 1794961858897,
+  "checkedAt": 1795967475837,
   "collectedSince": 1794961618869,
   "officialPages": 298,
   "verifiedPages": 298,
@@ -410,6 +410,36 @@
     }
   ],
   "tracks": [
+    {
+      "id": "7VwRNtQZxHg",
+      "title": "자그만 기적 (A Tiny Miracle)",
+      "memberIds": [
+        1
+      ],
+      "kind": "original",
+      "artist": "아야츠노 유니",
+      "youtubeTitle": "MV | 아야츠노 유니 - 자그만 기적 (A Tiny Miracle) ['호랑이 들어와요 2' OP]",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=7VwRNtQZxHg",
+      "publishedAt": 1795766409000,
+      "embeddable": true,
+      "channelId": "UCpmctTnUfbeoycGhieZQAmw"
+    },
+    {
+      "id": "P59bE-v1Txo",
+      "title": "별빛 걸음(Starlight Step)",
+      "memberIds": [
+        3
+      ],
+      "kind": "original",
+      "artist": "시라유키 히나",
+      "youtubeTitle": "「아주르 프로밀리아」 | '별빛 걸음(Starlight Step)' Full ver. - Lyrics MV",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=P59bE-v1Txo",
+      "publishedAt": 1795748438000,
+      "embeddable": true,
+      "channelId": "UC-oeDuoqDPpQ_OmgVP2Rh2Q"
+    },
     {
       "id": "8lD-6Xyq4Lg",
       "title": "발랄라이카 [ BALALAIKA / 9Lana ] / 하나코 나나 COVER",
@@ -887,6 +917,21 @@
       "publishedAt": 1788768005000,
       "embeddable": true,
       "channelId": "UCcA21_PzN1EhNe7xS4MJGsQ"
+    },
+    {
+      "id": "LcGrXP-xfHY",
+      "title": "SYNC 100%",
+      "memberIds": [
+        5
+      ],
+      "kind": "original",
+      "artist": "아카네 리제",
+      "youtubeTitle": "[PLATiNA :: LAB] SYNC 100% (feat. 아카네 리제) by Mayo (Official MV)",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=LcGrXP-xfHY",
+      "publishedAt": 1788512406000,
+      "embeddable": true,
+      "channelId": "UCTz2sluC_XjX756Mjadj0og"
     },
     {
       "id": "zQp6ZZAT6ew",
@@ -2994,6 +3039,21 @@
       "channelId": "UC7-m6jQLinZQWIbwm9W-1iw"
     },
     {
+      "id": "PlbkHHlKO7U",
+      "title": "DIVE 2 FIGHT",
+      "memberIds": [
+        5
+      ],
+      "kind": "original",
+      "artist": "아카네 리제",
+      "youtubeTitle": "DIVE 2 FIGHT (feat. 아카네 리제)",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=PlbkHHlKO7U",
+      "publishedAt": 1759136446000,
+      "embeddable": true,
+      "channelId": "UCgkbtp-OIILEdV1bqbpf1zQ"
+    },
+    {
       "id": "Am36NHSuCWQ",
       "title": "사랑해줘 사랑해줘 사랑해줘 (愛して愛して愛して)",
       "artist": "시라유키 히나",
@@ -3437,6 +3497,21 @@
       "channelId": "UCQmcltnre6aG9SkDRYZqFIg"
     },
     {
+      "id": "vW2U2ZheON4",
+      "title": "불꽃(Seed of Hope)",
+      "memberIds": [
+        3
+      ],
+      "kind": "original",
+      "artist": "시라유키 히나",
+      "youtubeTitle": "5.5주년 기념 OST ‘불꽃(Seed of Hope)’ MV(With Hina)",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=vW2U2ZheON4",
+      "publishedAt": 1752748208000,
+      "embeddable": true,
+      "channelId": "UCnnbUv4urnbWgb_lgGUfeBw"
+    },
+    {
       "id": "209_dJOJa0Y",
       "title": "취한 줄을 모르고(酔いどれ知らず)",
       "artist": "아카네 리제",
@@ -3572,6 +3647,21 @@
       "channelId": "UCj0c1jUr91dTetIQP2pFeLA"
     },
     {
+      "id": "DLFDx_CZwf8",
+      "title": "Colorful Tempo",
+      "memberIds": [
+        7
+      ],
+      "kind": "original",
+      "artist": "텐코 시부키",
+      "youtubeTitle": "Colorful Tempo(명조 OST) / 텐코 시부키(Tenko Shibuki)",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=DLFDx_CZwf8",
+      "publishedAt": 1750482014000,
+      "embeddable": true,
+      "channelId": "UCYxLMfeX1CbMBll9MsGlzmw"
+    },
+    {
       "id": "3qRN6mQJ4K4",
       "title": "야화(Night Flower)",
       "artist": "아라하시 타비 · 하나코 나나",
@@ -3689,6 +3779,36 @@
       "publishedAt": 1748775606000,
       "embeddable": true,
       "channelId": "UCYxLMfeX1CbMBll9MsGlzmw"
+    },
+    {
+      "id": "6Q78RPXk2es",
+      "title": "목숨",
+      "artist": "Miiro · 아카네 리제",
+      "memberIds": [
+        5
+      ],
+      "kind": "original",
+      "youtubeTitle": "Miiro 「목숨」 feat. 아카네 리제 OFFICIAL MV",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=6Q78RPXk2es",
+      "publishedAt": 1748607303000,
+      "embeddable": true,
+      "channelId": "UCRrtBlICfl6YljZ6dtkuabg"
+    },
+    {
+      "id": "obS6uOy8vGs",
+      "title": "Lulala! Lululala!",
+      "memberIds": [
+        10
+      ],
+      "kind": "original",
+      "artist": "유즈하 리코",
+      "youtubeTitle": "『명조:워더링 웨이브』 선약 방송국 EP 2.3── 샤콘 「Lulala! Lululala!  」",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=obS6uOy8vGs",
+      "publishedAt": 1748228451000,
+      "embeddable": true,
+      "channelId": "UCKuq0c-RXYaulECSuu5hFug"
     },
     {
       "id": "YVplo9mgtcs",
@@ -3852,6 +3972,21 @@
       "publishedAt": 1745405053000,
       "embeddable": true,
       "channelId": "UC1afpiIuBDcjYlmruAa0HiA"
+    },
+    {
+      "id": "N_vYUNEktsA",
+      "title": "도깨비꽃",
+      "artist": "TAK · 텐코 시부키",
+      "memberIds": [
+        7
+      ],
+      "kind": "original",
+      "youtubeTitle": "[MV] TAK - '도깨비꽃' feat. 텐코 시부키",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=N_vYUNEktsA",
+      "publishedAt": 1744707617000,
+      "embeddable": true,
+      "channelId": "UCktjMRvuBnE_XLVWIMa2H1w"
     },
     {
       "id": "vT3xY5UE4Q4",
@@ -4775,6 +4910,21 @@
       "publishedAt": 1725620287000,
       "embeddable": true,
       "channelId": "UC6YnTqZidFg4WUiXpiCtSSQ"
+    },
+    {
+      "id": "Pag28N1mzxg",
+      "title": "8.32",
+      "artist": "VESPERBELL 요미 · 아이리 칸나",
+      "memberIds": [
+        15
+      ],
+      "kind": "cover",
+      "youtubeTitle": "8.32 feat.flower - *Luna(Cover) / VESPERBELL ヨミ × 藍璃かんな",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=Pag28N1mzxg",
+      "publishedAt": 1725188406000,
+      "embeddable": true,
+      "channelId": "UCPd0Z22gF43dUidPYEQO5-w"
     },
     {
       "id": "OzncrMNY7cw",
@@ -6043,6 +6193,21 @@
       "channelId": "UC6YnTqZidFg4WUiXpiCtSSQ"
     },
     {
+      "id": "Mko9otH0ESc",
+      "title": "봄으로 남아줄래? (Stay As Spring)",
+      "memberIds": [
+        0
+      ],
+      "kind": "original",
+      "artist": "강지",
+      "youtubeTitle": "강지(GangZi) - 봄으로 남아줄래? (Stay As Spring) [Lyric Video]",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=Mko9otH0ESc",
+      "publishedAt": 1676970024000,
+      "embeddable": true,
+      "channelId": "UCLvhr40dgoBcV4XBlOhauNw"
+    },
+    {
       "id": "yXemOzx8Cw8",
       "title": "사랑의 말 Ⅳ",
       "artist": "아야츠노 유니",
@@ -6208,6 +6373,36 @@
       "channelId": "UCIVFv8AiQLqM9oLHTixrNYw"
     },
     {
+      "id": "Y_ES-3ZVCf8",
+      "title": "불면에서 시작되는 연애 생활에 대하여",
+      "artist": "강지 · 마구로",
+      "memberIds": [
+        0
+      ],
+      "kind": "original",
+      "youtubeTitle": "불면에서 시작되는 연애 생활에 대하여【강지 X 마구로】",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=Y_ES-3ZVCf8",
+      "publishedAt": 1618462971000,
+      "embeddable": true,
+      "channelId": "UCIVFv8AiQLqM9oLHTixrNYw"
+    },
+    {
+      "id": "2jSW47-0smE",
+      "title": "at the end",
+      "artist": "이한울 · 강지",
+      "memberIds": [
+        0
+      ],
+      "kind": "original",
+      "youtubeTitle": "at the end (feat. GangZi)",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=2jSW47-0smE",
+      "publishedAt": 1618294604000,
+      "embeddable": true,
+      "channelId": "UCIVFv8AiQLqM9oLHTixrNYw"
+    },
+    {
       "id": "gMV8zSy1jlQ",
       "title": "팬들과 함께한 - 촛불하나(GOD) cover",
       "artist": "강지",
@@ -6219,6 +6414,21 @@
       "source": "https://www.youtube.com/watch?v=gMV8zSy1jlQ",
       "youtubeTitle": "팬들과 함께한 - 촛불하나(GOD) cover",
       "publishedAt": 1608879611000,
+      "embeddable": true,
+      "channelId": "UCIVFv8AiQLqM9oLHTixrNYw"
+    },
+    {
+      "id": "eEnEH7IpQtc",
+      "title": "어젯밤도",
+      "artist": "이한울 · 강지",
+      "memberIds": [
+        0
+      ],
+      "kind": "original",
+      "youtubeTitle": "어젯밤도 - 이한울(Feat. 강지)",
+      "unit": null,
+      "source": "https://www.youtube.com/watch?v=eEnEH7IpQtc",
+      "publishedAt": 1593523061000,
       "embeddable": true,
       "channelId": "UCIVFv8AiQLqM9oLHTixrNYw"
     },

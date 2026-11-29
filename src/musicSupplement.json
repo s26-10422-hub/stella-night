@@ -10,5 +10,19 @@
   { "id": "QQYjoOGbUSQ", "title": "복숭아색 열쇠", "memberIds": [8], "kind": "cover" },
   { "id": "bmFg-paLaMI", "title": "브레인 롯", "memberIds": [9], "kind": "cover" },
   { "id": "PcM0MCXeWgE", "title": "Yin and Yang", "memberIds": [9], "kind": "cover" },
-  { "id": "D0DBLDv_HJM", "title": "JANE DOE (제인 도)", "memberIds": [9], "kind": "cover" }
+  { "id": "D0DBLDv_HJM", "title": "JANE DOE (제인 도)", "memberIds": [9], "kind": "cover" },
+  { "id": "P59bE-v1Txo", "title": "별빛 걸음(Starlight Step)", "memberIds": [3], "kind": "original", "external": { "channelId": "UC-oeDuoqDPpQ_OmgVP2Rh2Q", "credits": ["Vocal Shirayuki Hina"], "source": "https://www.youtube.com/watch?v=P59bE-v1Txo" } },
+  { "id": "7VwRNtQZxHg", "title": "자그만 기적 (A Tiny Miracle)", "memberIds": [1], "kind": "original", "external": { "channelId": "UCpmctTnUfbeoycGhieZQAmw", "credits": ["Vocal & Chorus by Ayatsuno Yuni"], "source": "https://www.youtube.com/watch?v=7VwRNtQZxHg" } },
+  { "id": "obS6uOy8vGs", "title": "Lulala! Lululala!", "memberIds": [10], "kind": "original", "external": { "channelId": "UCKuq0c-RXYaulECSuu5hFug", "credits": ["보컬: 유즈하리코(Yuzuha Riko)"], "source": "https://www.youtube.com/watch?v=obS6uOy8vGs" } },
+  { "id": "vW2U2ZheON4", "title": "불꽃(Seed of Hope)", "memberIds": [3], "kind": "original", "external": { "channelId": "UCnnbUv4urnbWgb_lgGUfeBw", "credits": ["Vocal & Chorus. Shirayuki Hina"], "source": "https://www.youtube.com/watch?v=vW2U2ZheON4" } },
+  { "id": "6Q78RPXk2es", "title": "목숨", "artist": "Miiro · 아카네 리제", "memberIds": [5], "kind": "original", "external": { "channelId": "UCRrtBlICfl6YljZ6dtkuabg", "credits": ["Vocal - 아카네 리제 (Akane Lize)"], "source": "https://www.youtube.com/watch?v=6Q78RPXk2es" } },
+  { "id": "LcGrXP-xfHY", "title": "SYNC 100%", "memberIds": [5], "kind": "original", "external": { "channelId": "UCTz2sluC_XjX756Mjadj0og", "credits": ["Vocal :: 아카네 리제"], "source": "https://www.youtube.com/watch?v=LcGrXP-xfHY" } },
+  { "id": "PlbkHHlKO7U", "title": "DIVE 2 FIGHT", "memberIds": [5], "kind": "original", "external": { "channelId": "UCgkbtp-OIILEdV1bqbpf1zQ", "credits": ["Vocal & Chorus : Akane Lize"], "source": "https://www.youtube.com/watch?v=PlbkHHlKO7U" } },
+  { "id": "N_vYUNEktsA", "title": "도깨비꽃", "artist": "TAK · 텐코 시부키", "memberIds": [7], "kind": "original", "external": { "channelId": "UCktjMRvuBnE_XLVWIMa2H1w", "credits": ["Vocal. 텐코 시부키"], "source": "https://www.youtube.com/watch?v=N_vYUNEktsA" } },
+  { "id": "DLFDx_CZwf8", "title": "Colorful Tempo", "memberIds": [7], "kind": "original" },
+  { "id": "Pag28N1mzxg", "title": "8.32", "artist": "VESPERBELL 요미 · 아이리 칸나", "memberIds": [15], "kind": "cover", "external": { "channelId": "UCPd0Z22gF43dUidPYEQO5-w", "credits": ["藍璃かんな @airikanna"], "source": "https://www.youtube.com/watch?v=Pag28N1mzxg" } },
+  { "id": "Mko9otH0ESc", "title": "봄으로 남아줄래? (Stay As Spring)", "memberIds": [0], "kind": "original", "external": { "channelId": "UCLvhr40dgoBcV4XBlOhauNw", "credits": ["Vocal by 강지"], "source": "https://www.youtube.com/watch?v=Mko9otH0ESc" } },
+  { "id": "eEnEH7IpQtc", "title": "어젯밤도", "artist": "이한울 · 강지", "memberIds": [0], "kind": "original" },
+  { "id": "2jSW47-0smE", "title": "at the end", "artist": "이한울 · 강지", "memberIds": [0], "kind": "original" },
+  { "id": "Y_ES-3ZVCf8", "title": "불면에서 시작되는 연애 생활에 대하여", "artist": "강지 · 마구로", "memberIds": [0], "kind": "original" }
 ]
