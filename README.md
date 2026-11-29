@@ -49,3 +49,14 @@ node scripts/check-music.mjs
 ## 외부 예약 갱신
 
 게시한 주소의 `/api/music-refresh`에 GET 요청을 매분 보내면 방문자 없이도 음악 조회를 한 묶음씩 이어갑니다. 전체 갱신 완료 후 1시간 대기하며, 대기 중에는 매분 외부 정보를 다시 조회하지 않습니다. 정확히 매시 정각 완료를 의미하지 않습니다. 방송·구독자 예약 조회는 이 통로의 대상이 아닙니다. 외부 예약 서비스 설정은 저장소에 포함하지 않습니다.
+
+## 소유자 Cloudflare 계정 설정
+
+기존 BAZE 게시와 분리한 설정은 `wrangler.cloudflare.jsonc`입니다. Cloudflare에서 GitHub `main`에 대한 자동 게시를 연결할 때 다음을 사용합니다.
+
+- 빌드 명령: `node scripts/build-cloudflare.mjs`
+- 게시 명령: `npx wrangler deploy --config wrangler.cloudflare.jsonc`
+- 루트 폴더: `/`
+- 실행 비밀값: `YOUTUBE_API_KEY`, `CHZZK_CLIENT_ID`, `CHZZK_CLIENT_SECRET` (Cloudflare에만 설정)
+
+첫 게시 전 별도 D1에 `schema.sql`을 적용해야 합니다. 기존 BAZE 저장 내용과 외부 예약 작업은 자동 이전하지 않습니다. 이후 저장 구조 변경도 해당 계정에 별도로 적용해야 합니다. Cloudflare용 빌드는 공유 주소만 새 주소에 맞추며 기존 BAZE 소스 설정은 바꾸지 않습니다.
