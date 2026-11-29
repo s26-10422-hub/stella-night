@@ -1,5 +1,6 @@
 // 확인한 예외 목록의 공개 상태를 다시 검증해 생성된 전체곡 목록에 병합한다.
 import { readFile, writeFile } from 'node:fs/promises';
+import { validateSupplementVideo } from './music-supplement-validation.mjs';
 const seed = JSON.parse(await readFile('src/musicCatalog.json', 'utf8'));
 const additions = JSON.parse(await readFile('src/musicSupplement.json', 'utf8'));
 const key = process.env.YOUTUBE_API_KEY;
@@ -13,9 +14,9 @@ if (items.length !== additions.length) throw new Error('추가 영상 일부 확
 const tracks = new Map(seed.tracks.map(t => [t.id, t]));
 for (const item of items) {
   const t = additions.find(t => t.id === item.id);
-  const owner = seed.channels.find(c => c.id === item.snippet.channelId);
-  if (!owner || !t.memberIds.includes(owner.memberId) || item.status.privacyStatus !== 'public' || item.snippet.liveBroadcastContent !== 'none' || (item.liveStreamingDetails && !item.liveStreamingDetails.actualEndTime)) throw new Error(`영상 출처 재확인 필요 ${item.id}`);
-  tracks.set(t.id, { ...t, artist: t.memberIds.map(id => seed.channels.find(c => c.memberId === id).name).join(' · '), youtubeTitle: item.snippet.title, unit: null, source: `https://www.youtube.com/watch?v=${t.id}`, publishedAt: Date.parse(item.snippet.publishedAt), embeddable: !!item.status.embeddable, channelId: item.snippet.channelId });
+  validateSupplementVideo(t, item, seed.channels);
+  const { external, ...track } = t;
+  tracks.set(t.id, { ...track, artist: t.artist ?? t.memberIds.map(id => seed.channels.find(c => c.memberId === id).name).join(' · '), youtubeTitle: item.snippet.title, unit: null, source: external?.source ?? `https://www.youtube.com/watch?v=${t.id}`, publishedAt: Date.parse(item.snippet.publishedAt), embeddable: !!item.status.embeddable, channelId: item.snippet.channelId });
 }
 seed.tracks = [...tracks.values()].sort((a, b) => b.publishedAt - a.publishedAt);
 seed.checkedAt = Date.now();

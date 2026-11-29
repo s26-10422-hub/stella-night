@@ -1,5 +1,6 @@
 // 공식 공개 자료만 읽어 초기 곡 목록을 갱신한다. 키와 조회수는 파일에 남기지 않는다.
 import { readFile, writeFile } from 'node:fs/promises';
+import { validateSupplementVideo } from './music-supplement-validation.mjs';
 const key = process.env.YOUTUBE_API_KEY;
 const collectedSince = Date.now();
 if (!key) throw new Error('유튜브 연결 필요');
@@ -30,11 +31,16 @@ const existing=(await import('node:fs/promises')).readFile;const videos=await ex
 for(const id of [...videos.matchAll(/(?:official\(|channel\(|id: )"([\w-]{11})"/g)].map(m=>m[1]))if(!tracks.has(id))tracks.set(id,{id,title:'',artist:'',memberIds:[],unit:null,kind:'cover',source:`https://www.youtube.com/watch?v=${id}`});
 // 공식 채널의 영상 제목·설명과 음악 재생목록으로 확인한 예외도 재수집 시 보존한다.
 const supplement = JSON.parse(await readFile('src/musicSupplement.json', 'utf8'));
-for (const t of supplement) tracks.set(t.id, { ...tracks.get(t.id), ...t, artist: t.memberIds.map(i => names[i]).join(' · '), unit: null, source: `https://www.youtube.com/watch?v=${t.id}` });
+for (const { external, ...t } of supplement) tracks.set(t.id, { ...tracks.get(t.id), ...t, artist: t.artist ?? t.memberIds.map(i => names[i]).join(' · '), unit: null, source: external?.source ?? `https://www.youtube.com/watch?v=${t.id}` });
 await writeFile('/tmp/opencode/music-uploads-audit.json',JSON.stringify(uploads));
 await writeFile('/tmp/opencode/music-candidates.json',JSON.stringify({tracks:[...tracks.values()],channels,pages,collectedSince,failures,inspected}));
 const ids=[...tracks.keys()];let unavailable=0;
 for(let i=0;i<ids.length;i+=50){const batch=ids.slice(i,i+50);const data=await yt('videos',{part:'snippet,status,contentDetails,liveStreamingDetails',id:batch.join(',')});const found=new Set();for(const v of data.items||[]){found.add(v.id);const t=tracks.get(v.id);if(v.status.privacyStatus!=='public'||v.snippet.liveBroadcastContent!=='none'||!/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/.test(v.contentDetails.duration)||exclude.test(v.snippet.title)){tracks.delete(v.id);unavailable++;continue;}const match=v.contentDetails.duration.match(/^PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$/);const seconds=+(match[1]||0)*3600+ +(match[2]||0)*60+ +(match[3]||0);if(seconds<60||seconds>1800){tracks.delete(v.id);unavailable++;continue;}t.youtubeTitle=v.snippet.title;t.publishedAt=Date.parse(v.snippet.publishedAt);t.embeddable=!!v.status.embeddable;if(!t.title)t.title=v.snippet.title;const owner=channels.find(c=>c.id===v.snippet.channelId);if(!t.artist){t.artist=owner?.name||v.snippet.channelTitle;t.memberIds=owner?.memberId!=null?[owner.memberId]:[];}t.channelId=v.snippet.channelId;}
+ for (const t of supplement.filter(t => batch.includes(t.id))) {
+   const video = data.items?.find(v => v.id === t.id);
+   if (!video || !tracks.has(t.id)) throw new Error(`보완 영상 확인 필요 ${t.id}`);
+   validateSupplementVideo(t, video, channels);
+ }
  for(const id of batch)if(!found.has(id)){tracks.delete(id);unavailable++;}
 }
 const snapshot={checkedAt:Date.now(),collectedSince,officialPages:declared,verifiedPages:pages.length-failures.length,verifiedPageIds:pages.filter(p=>!failures.includes(p.page)).map(p=>p.page),failedPages:failures,inspectedUploads:inspected,channels,tracks:[...tracks.values()].sort((a,b)=>b.publishedAt-a.publishedAt)};
