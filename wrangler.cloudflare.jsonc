@@ -3,7 +3,7 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "stella-night",
   "account_id": "031efbdcbb8862d27ab0caeb74bd736a",
-  "main": "worker/index.ts",
+  "main": "worker/cloudflare.ts",
   "compatibility_date": "2025-10-01",
   "compatibility_flags": ["nodejs_compat"],
   "workers_dev": true,
@@ -18,5 +18,6 @@
     "database_name": "stella-night",
     "database_id": "c96662da-3f9b-405b-830c-ba10e6b2d388"
   }],
-  "observability": {"enabled": true}
+  "observability": {"enabled": true},
+  "triggers": {"crons": ["* * * * *"]}
 }

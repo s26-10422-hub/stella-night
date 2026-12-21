@@ -26,6 +26,7 @@ npm run build
 node scripts/check-sky.mjs
 node scripts/check-social.mjs
 node scripts/check-music.mjs
+node scripts/check-music-supplement.mjs
 ```
 
 `npm run check`는 원래 작업 환경의 외부 전용 도구를 참조하므로 이 저장소만으로 실행되지 않습니다. `test/checks.mjs`와 사용하지 않는 관리 화면 등은 초기 견본입니다.
@@ -60,3 +61,9 @@ node scripts/check-music.mjs
 - 실행 비밀값: `YOUTUBE_API_KEY`, `CHZZK_CLIENT_ID`, `CHZZK_CLIENT_SECRET` (Cloudflare에만 설정)
 
 첫 게시 전 별도 D1에 `schema.sql`을 적용해야 합니다. 기존 BAZE 저장 내용과 외부 예약 작업은 자동 이전하지 않습니다. 이후 저장 구조 변경도 해당 계정에 별도로 적용해야 합니다. Cloudflare용 빌드는 공유 주소만 새 주소에 맞추며 기존 BAZE 소스 설정은 바꾸지 않습니다.
+
+### Cloudflare 자체 음악 예약 갱신
+
+Cloudflare 전용 진입점 `worker/cloudflare.ts`와 `triggers.crons: ["* * * * *"]`가 매분 음악 갱신을 한 단계씩 이어갑니다. 기존 공유 잠금·1시간 대기를 그대로 사용하므로 외부 예약 요청이나 방문자가 함께 있어도 강제 재조회하지 않습니다. 이 주소에는 cron-job.org 예약이 필수가 아니며 방송·구독자 예약 조회는 포함하지 않습니다. BAZE 주소는 별도 목록이고 이 예약의 대상이 아닙니다.
+
+기존 `/api/music-refresh`는 호환을 위해 유지합니다. Cloudflare의 예약 설정 전파에는 최대 15분이 걸릴 수 있습니다. 실행 기록의 `music_scheduled_refresh`에서 working/waiting/delayed를 구분하며, 연결 없음·갱신 지연은 예약 실패로 보고합니다. 실제 예약으로 시작된 한 순회가 끝나야 다음 1시간 대기가 시작됩니다.

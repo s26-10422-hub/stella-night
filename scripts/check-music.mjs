@@ -20,6 +20,10 @@ try {
   sqlite.exec(await readFile('schema.sql', 'utf8'));
   const DB = { prepare(sql) { const s = sqlite.prepare(sql); const methods = args => ({ bind: (...next) => methods(next), first: async () => s.get(...args) ?? null, all: async () => ({ results: s.all(...args) }), run: async () => s.run(...args) }); return methods([]); }, async batch(statements) { sqlite.exec('BEGIN'); try { const out = []; for (const s of statements) out.push(await s.run()); sqlite.exec('COMMIT'); return out; } catch (e) { sqlite.exec('ROLLBACK'); throw e; } } };
   const { musicSnapshot, videoMetadata } = await import(pathToFileURL(join(temp, 'music.mjs')).href);
+  const scheduledCode = (await readFile('worker/cloudflare.ts', 'utf8')).replace("'./index'", "'./app.mjs'").replace("'./music'", "'./music.mjs'");
+  await writeFile(join(temp, 'app.mjs'), 'export default { fetch: () => new Response("ok") };');
+  await writeFile(join(temp, 'cloudflare.mjs'), ts.transpileModule(scheduledCode, { compilerOptions: { target: ts.ScriptTarget.ES2022, module: ts.ModuleKind.ESNext } }).outputText);
+  const { default: cloudflare } = await import(pathToFileURL(join(temp, 'cloudflare.mjs')).href);
   const { recentCover, recentWindow, newMilestones, musicInterval, catalogMemberIds, visibleMilestones } = await import(pathToFileURL(join(temp, 'utils.mjs')).href);
   assert.equal(musicInterval, 60 * 60_000);
   const env = { DB }; let calls = 0; let fail = false; let unavailable = false; let count = 99_999;
@@ -77,16 +81,35 @@ try {
   setPhase('official'); fail = true; data = await musicSnapshot(env); assert.equal(data.phase, 'channels', '홈페이지 장애가 조회수 갱신을 막지 않음');
   fail = false; setPhase('channels'); for (let i = 0; i < 10; i++) { data = await musicSnapshot(env); if (data.phase === 'stats') break; clock += 2000; } assert.equal(data.phase, 'stats', '모든 공식 채널 확인 후 조회수 단계 진입');
   const sources = seed.tracks.map(t => t.id); assert.equal(new Set(sources).size, sources.length);
-  // No browser polling: simulate an external scheduler requesting once/minute.
+  // Invoke the actual native scheduled handler, without any browser or HTTP heartbeat.
   fail = false; setPhase('official');
+  const scheduledLogs = []; const originalInfo = console.info;
+  async function scheduledTick() {
+    console.info = value => scheduledLogs.push(JSON.parse(value));
+    try { await cloudflare.scheduled({ scheduledTime: clock }, env); }
+    finally { console.info = originalInfo; }
+    data = await musicSnapshot(env); // Cooldown read only; no second work step.
+  }
   let ticks = 0;
-  do { clock += 60_000; data = await musicSnapshot(env); ticks++; } while (data.working && ticks < 100);
+  do { clock += 60_000; await scheduledTick(); ticks++; } while (data.working && ticks < 100);
   assert.equal(data.working, false, '분당 외부 호출만으로 전체 갱신 완료');
   assert.equal(data.error, false);
   assert.equal(data.refreshAfter, musicInterval, '완료 후 1시간 대기');
   const afterHeartbeat = calls;
-  for (let minute = 0; minute < 59; minute++) { clock += 60_000; await musicSnapshot(env); }
+  for (let minute = 0; minute < 59; minute++) { clock += 60_000; await scheduledTick(); }
   assert.equal(calls, afterHeartbeat, '분당 호출하더라도 대기 중에는 외부 재조회 없음');
-  console.log(`통과: 방문자 없이 분당 호출 ${ticks}회로 전체 갱신·완료 후59분 외부 조회0회`);
+  assert.equal(scheduledLogs.length, ticks + 59);
+  assert.equal(scheduledLogs.at(-1).status, 'waiting');
+  assert.ok(scheduledLogs.every(log => log.event === 'music_scheduled_refresh'));
+  const cfConfig = JSON.parse((await readFile('wrangler.cloudflare.jsonc', 'utf8')).replace(/^\s*\/\/.*$/gm, ''));
+  assert.equal(cfConfig.main, 'worker/cloudflare.ts');
+  assert.deepEqual(cfConfig.triggers.crons, ['* * * * *']);
+  const bazeConfig = await readFile('wrangler.jsonc', 'utf8');
+  assert.ok(!bazeConfig.includes('worker/cloudflare.ts'));
+  fail = true; setPhase('stats'); clock += 60_000;
+  await assert.rejects(() => scheduledTick(), /music_scheduled_refresh_delayed/);
+  assert.equal(scheduledLogs.at(-1).status, 'delayed');
+  fail = false;
+  console.log(`통과: 네이티브 예약 ${ticks}회로 무방문 전체 갱신·완료 후59분 외부 조회0회·실패 보고·BAZE 분리`);
   console.log(`통과: ${seed.tracks.length}곡·첫 조회 기준·10만 경계·곡별 통합·중복/재돌파 방지·실패 유지·없는 영상·동시 방문 잠금·1시간 공유 갱신·7일/미래 경계·최초 공개 영상·장애 분리·채널 순회`);
 } finally { globalThis.fetch = originalFetch; Date.now = originalNow; sqlite.close(); await rm(temp, { recursive: true, force: true }); }
